@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- ↑ 「このファイルはHTMLです」という宣言。最初に必ず書きます -->
+<html lang="ja">
+<head>
+  <!-- head の中には、ページの「設定」を書きます（画面には表示されません） -->
+  <meta charset="UTF-8">
+  <!-- スマホでも見やすく表示するための設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ブラウザのタブに表示されるタイトル -->
+  <title>はじめてのウェブサイト</title>
+  <!-- 見た目（デザイン）は style.css に書いて、ここで読み込みます -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- body の中に書いたものが、画面に表示されます -->
+
+  <!-- ===== ヘッダー（ページの一番上） ===== -->
+  <header class="hero">
+    <p class="greeting" id="greeting">こんにちは！</p>
+    <h1>あなたの名前</h1>
+    <p class="tagline">プログラミングをはじめました 🚀</p>
+    <button id="theme-button" class="button">🌙 ダークモードにする</button>
+  </header>
+
+  <main>
+    <!-- ===== 自己紹介 ===== -->
+    <section class="card">
+      <h2>自己紹介</h2>
+      <p>
+        はじめまして！ここに自己紹介を書きます。
+        住んでいる場所、お仕事、最近ハマっていることなど、自由に書いてみましょう。
+      </p>
+    </section>
+
+    <!-- ===== 好きなこと（3つ並べて表示） ===== -->
+    <section class="card">
+      <h2>好きなこと</h2>
+      <ul class="hobbies">
+        <li>
+          <span class="emoji">📚</span>
+          <h3>読書</h3>
+          <p>好きな本のジャンルなど</p>
+        </li>
+        <li>
+          <span class="emoji">🍜</span>
+          <h3>グルメ</h3>
+          <p>好きな食べ物やお店など</p>
+        </li>
+        <li>
+          <span class="emoji">✈️</span>
+          <h3>旅行</h3>
+          <p>行ってみたい場所など</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== やってみたいこと ===== -->
+    <section class="card">
+      <h2>これからやってみたいこと</h2>
+      <ol class="goals">
+        <li>このサイトを自分好みに作り変える</li>
+        <li>インターネットに公開する</li>
+        <li>簡単なゲームを作ってみる</li>
+      </ol>
+    </section>
+
+    <!-- ===== ボタンを押すと数が増える（JavaScriptの練習） ===== -->
+    <section class="card center">
+      <h2>いいねボタン</h2>
+      <p>押すと数が増えます。動きは script.js で作っています。</p>
+      <button id="like-button" class="button">👍 いいね！</button>
+      <p class="like-count"><span id="like-count">0</span> いいね</p>
+    </section>
+  </main>
+
+  <!-- ===== フッター（ページの一番下） ===== -->
+  <footer>
+    <p>© <span id="year"></span> あなたの名前</p>
+  </footer>
+
+  <!-- 動き（JavaScript）は最後に読み込みます。上のHTMLを読み終えてから動かすためです -->
+  <script src="script.js"></script>
+</body>
+</html>

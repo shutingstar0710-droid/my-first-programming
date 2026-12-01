@@ -1,0 +1,172 @@
+/*
+  style.css … ページの「見た目」を決めるファイルです。
+  書き方：  どれに { どんな見た目: 値; }
+*/
+
+/* ===== 色の設定 =====
+   よく使う色に名前をつけておくと、あとで一か所直すだけで全体の色を変えられます */
+:root {
+  --bg: #f6f7fb;        /* 背景の色 */
+  --card: #ffffff;      /* カードの色 */
+  --text: #1f2430;      /* 文字の色 */
+  --sub: #5b6475;       /* うすい文字の色 */
+  --accent: #4f6bed;    /* アクセント（ボタンなど）の色 */
+  --accent-2: #8a5cf6;  /* グラデーション用のもう一色 */
+}
+
+/* ダークモードのときの色（JavaScriptで body に "dark" がつくと切り替わる） */
+body.dark {
+  --bg: #12141c;
+  --card: #1d2130;
+  --text: #e8eaf2;
+  --sub: #a3abc0;
+}
+
+/* ===== ページ全体 ===== */
+* {
+  box-sizing: border-box; /* 幅の計算をわかりやすくするおまじない */
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  line-height: 1.8;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s; /* 色がふわっと切り替わる */
+}
+
+/* ===== ヘッダー ===== */
+.hero {
+  text-align: center;
+  padding: 64px 16px 72px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.hero h1 {
+  margin: 8px 0;
+  font-size: 2.5rem;
+}
+
+.greeting {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.tagline {
+  margin: 0 0 24px;
+  font-size: 1.1rem;
+}
+
+/* ===== メイン部分 ===== */
+main {
+  max-width: 760px;     /* 横に広がりすぎないように */
+  margin: -40px auto 0; /* 少し上にずらしてヘッダーに重ねる */
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: background 0.3s;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  border-left: 5px solid var(--accent);
+  padding-left: 12px;
+}
+
+.card p {
+  color: var(--sub);
+}
+
+.center {
+  text-align: center;
+}
+
+/* 中央寄せのカードでは、見出しの左の線を消す（線だけ左に残って離れてしまうため） */
+.center h2 {
+  border-left: none;
+  padding-left: 0;
+}
+
+/* ===== 好きなこと（3つ横並び） ===== */
+.hobbies {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* 画面が狭いと自動で縦並びに */
+  gap: 16px;
+}
+
+.hobbies li {
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--bg);
+  transition: transform 0.2s;
+}
+
+.hobbies li:hover {
+  transform: translateY(-4px); /* マウスを乗せると少し浮く */
+}
+
+.hobbies h3 {
+  margin: 4px 0;
+}
+
+.hobbies p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.emoji {
+  font-size: 2rem;
+}
+
+.goals li {
+  margin-bottom: 4px;
+}
+
+/* ===== ボタン ===== */
+.button {
+  font-size: 1rem;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background: #fff;
+  color: var(--accent);
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.1s;
+}
+
+.button:active {
+  transform: scale(0.95); /* 押したときに少し縮む */
+}
+
+.card .button {
+  background: var(--accent);
+  color: #fff;
+}
+
+.like-count {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* ===== フッター ===== */
+footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--sub);
+  font-size: 0.9rem;
+}
